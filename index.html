@@ -23,6 +23,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#desk">Desk Live</a></li>
         <li><a href="#github">GitHub</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><button id="theme-toggle" aria-label="Toggle dark mode">🌚</button></li>
@@ -60,6 +61,35 @@
         <li>CSS</li>
         <li>Python</li>
       </ul>
+    </section>
+
+    <section id="desk">
+      <div class="section-header-live">
+        <h2>Live Desk Telemetry</h2>
+        <span class="live-badge" id="iot-status">
+          <span class="pulse-dot"></span> Connecting...
+        </span>
+      </div>
+      <p>Real-time environmental feed from my ESP32 desk node.</p>
+
+      <div class="stats-grid" id="sensor-grid" aria-live="polite">
+        <div class="card stat-card">
+          <span class="stat-value" id="temp-val">--°C</span>
+          <span class="stat-label">Room Temp</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-value" id="humidity-val">--%</span>
+          <span class="stat-label">Humidity</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-value" id="desk-state">--</span>
+          <span class="stat-label">Desk Status</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-value" id="last-ping">--</span>
+          <span class="stat-label">Last Updated</span>
+        </div>
+      </div>
     </section>
 
     <section id="github">
@@ -185,6 +215,62 @@
 
     // Show everything on first load
     renderProjects('All');
+
+    // --- Live IoT Desk Dashboard ---
+    const USE_SIMULATION = true; // Set to false once your ThingSpeak channel is live
+    const THINGSPEAK_CHANNEL_ID = 'YOUR_CHANNEL_ID'; // e.g., '2481920'
+    const THINGSPEAK_READ_KEY = ''; // Leave blank if your channel is Public
+
+    async function updateDeskTelemetry() {
+      const statusBadge = document.getElementById('iot-status');
+      const tempEl = document.getElementById('temp-val');
+      const humEl = document.getElementById('humidity-val');
+      const stateEl = document.getElementById('desk-state');
+      const pingEl = document.getElementById('last-ping');
+
+      try {
+        let temp, humidity, deskLight, updatedAt;
+
+        if (USE_SIMULATION) {
+          // Simulates slight sensor fluctuations from an ESP32
+          temp = (21.5 + (Math.random() * 0.8 - 0.4)).toFixed(1);
+          humidity = Math.round(44 + (Math.random() * 4 - 2));
+          const hour = new Date().getHours();
+          deskLight = (hour >= 9 && hour <= 22) ? '🟢 Coding' : '🌙 Away';
+          updatedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } else {
+          // Real REST Endpoint: ThingSpeak Last Feed API
+          const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds/last.json`
+            + (THINGSPEAK_READ_KEY ? `?api_key=${THINGSPEAK_READ_KEY}` : '');
+
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`IoT Cloud error: ${res.status}`);
+          const data = await res.json();
+
+          // Map ThingSpeak fields (field1 = temp, field2 = humidity, field3 = status)
+          temp = parseFloat(data.field1).toFixed(1);
+          humidity = Math.round(parseFloat(data.field2));
+          deskLight = data.field3 === '1' ? '🟢 At Desk' : '💤 Away';
+          updatedAt = new Date(data.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        tempEl.textContent = `${temp}°C`;
+        humEl.textContent = `${humidity}%`;
+        stateEl.textContent = deskLight;
+        pingEl.textContent = updatedAt;
+
+        statusBadge.classList.remove('offline');
+        statusBadge.innerHTML = `<span class="pulse-dot"></span> ${USE_SIMULATION ? 'Simulated Feed' : 'ESP32 Online'}`;
+      } catch (err) {
+        console.error(err);
+        statusBadge.classList.add('offline');
+        statusBadge.innerHTML = `<span class="pulse-dot"></span> Node Offline`;
+      }
+    }
+
+    // Run immediately on page load, then poll every 15 seconds
+    updateDeskTelemetry();
+    setInterval(updateDeskTelemetry, 15000);
 
     // --- GitHub API ---
     const GH_USER = 'alyssakhan';
