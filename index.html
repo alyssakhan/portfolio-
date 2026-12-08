@@ -3,22 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alyssa Khan</title>
+  <title>Alyssa Khan — Portfolio &amp; Learning Hub</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Portfolio and interactive learning hub by Alyssa Khan showcasing coding projects, design work, live desk telemetry, and GitHub activity.">
+  <meta name="robots" content="index, follow">
+  <!-- Replace with your live URL once deployed, e.g. https://alyssakhan.github.io/portfolio-/ -->
+  <link rel="canonical" href="https://alyssakhan.github.io/portfolio-/">
+
+  <!-- Open Graph (Social Media Previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alyssa Khan Portfolio">
+  <meta property="og:title" content="Alyssa Khan — Portfolio &amp; Learning Hub">
+  <meta property="og:description" content="Explore my projects, experiments, live ESP32 desk telemetry, and GitHub activity.">
+  <meta property="og:url" content="https://alyssakhan.github.io/portfolio-/">
+  <!-- Replace with a compressed 1200x630 OG image (e.g. og-preview.webp) -->
+  <meta property="og:image" content="https://alyssakhan.github.io/portfolio-/assets/og-preview.webp">
+  <meta property="og:image:alt" content="Preview of Alyssa Khan's portfolio and interactive learning hub">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alyssa Khan — Portfolio &amp; Learning Hub">
+  <meta name="twitter:description" content="Explore my projects, experiments, live ESP32 desk telemetry, and GitHub activity.">
+  <meta name="twitter:image" content="https://alyssakhan.github.io/portfolio-/assets/og-preview.webp">
+
   <link rel="stylesheet" href="styles.css">
 
   <!-- Stays in the head: sets the theme before the page paints (no flash) -->
   <script>
-    const saved = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    (() => {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
   </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header>
-    <nav class="navbar">
-      <div class="nav-logo">MyPortfolio</div>
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="nav-logo" href="#">MyPortfolio</a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -26,53 +52,61 @@
         <li><a href="#desk">Desk Live</a></li>
         <li><a href="#github">GitHub</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><button id="theme-toggle" aria-label="Toggle dark mode">🌚</button></li>
+        <li>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+          >🌘</button>
+        </li>
       </ul>
     </nav>
   </header>
 
-  <div class="hero">
-    <h1>Welcome to My Portfolio</h1>
+  <section class="hero" aria-labelledby="hero-heading">
+    <h1 id="hero-heading">Welcome to My Portfolio</h1>
     <p class="tagline">Showcasing my learnings and projects</p>
-  </div>
+  </section>
 
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>Hey! I'm not sure what to add here yet! </p>
+  <main id="main-content" tabindex="-1">
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p>Hi! I'm Alyssa—a student builder experimenting with web development, creative coding, and hardware/IoT projects.</p>
     </section>
 
-    <section id="projects">
-      <h2>Past Learnings &amp; Projects</h2>
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Past Learnings &amp; Projects</h2>
 
-      <div class="filter-bar" id="filter-bar">
-        <button class="filter-btn active" data-filter="All">All</button>
-        <button class="filter-btn" data-filter="Coding">Coding</button>
-        <button class="filter-btn" data-filter="Design">Design</button>
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn active" type="button" data-filter="All" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="Coding" aria-pressed="false">Coding</button>
+        <button class="filter-btn" type="button" data-filter="Design" aria-pressed="false">Design</button>
       </div>
 
-      <div class="card-grid" id="project-grid"></div>
+      <div class="card-grid" id="project-grid" aria-live="polite"></div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
       <ul class="skills-list">
         <li>HTML</li>
         <li>CSS</li>
+        <li>JavaScript</li>
         <li>Python</li>
       </ul>
     </section>
 
-    <section id="desk">
+    <section id="desk" aria-labelledby="desk-heading">
       <div class="section-header-live">
-        <h2>Live Desk Telemetry</h2>
-        <span class="live-badge" id="iot-status">
-          <span class="pulse-dot"></span> Connecting...
+        <h2 id="desk-heading">Live Desk Telemetry</h2>
+        <span class="live-badge" id="iot-status" role="status" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span> Connecting...
         </span>
       </div>
       <p>Real-time environmental feed from my ESP32 desk node.</p>
 
-      <div class="stats-grid" id="sensor-grid" aria-live="polite">
+      <div class="stats-grid" id="sensor-grid" aria-live="polite" aria-label="Desk sensor readings">
         <div class="card stat-card">
           <span class="stat-value" id="temp-val">--°C</span>
           <span class="stat-label">Room Temp</span>
@@ -92,81 +126,118 @@
       </div>
     </section>
 
-    <section id="github">
-      <h2>GitHub Activity</h2>
-      <div id="github-stats" class="stats-grid" aria-live="polite">
+    <section id="github" aria-labelledby="github-heading">
+      <h2 id="github-heading">GitHub Activity</h2>
+      <div id="github-stats" class="stats-grid" aria-live="polite" aria-busy="true">
         <p class="empty-message">Loading GitHub stats…</p>
       </div>
       <h3>Recently updated repos</h3>
-      <div id="repo-list" class="card-grid"></div>
+      <div id="repo-list" class="card-grid" aria-live="polite" aria-busy="true"></div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
       <ul class="contact-list">
-        <li><a href="https://github.com/alyssakhan">GitHub</a></li>
-        <li><a href="https://canva.link/khanresume">Resume</a></li>
+        <li>
+          <a href="https://github.com/alyssakhan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </li>
+        <li>
+          <a href="https://canva.link/khanresume" target="_blank" rel="noopener noreferrer">Resume</a>
+        </li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <p>&copy; Khan 2026</p>
+    <p>&copy; <span id="copyright-year">2026</span> Khan</p>
   </footer>
 
-  <!-- Moved to the end of the body so the elements exist when it runs -->
   <script>
     const root = document.documentElement;
     const toggle = document.getElementById('theme-toggle');
     const navbar = document.querySelector('.navbar');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const syncIcon = () =>
-      toggle.textContent = root.dataset.theme === 'dark' ? '🌝' : '🌚';
-    syncIcon();
+    // Keep copyright year current automatically
+    const yearEl = document.getElementById('copyright-year');
+    if (yearEl) {
+      const currentYear = new Date().getFullYear();
+      yearEl.textContent = currentYear > 2026 ? `2026–${currentYear}` : '2026';
+    }
+
+    // --- Theme Toggle + A11y State ---
+    const syncThemeUI = () => {
+      const isDark = root.dataset.theme === 'dark';
+      toggle.textContent = isDark ? '🌙' : '🌘';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    syncThemeUI();
 
     toggle.addEventListener('click', () => {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       localStorage.setItem('theme', root.dataset.theme);
-      syncIcon();
+      syncThemeUI();
     });
 
-    // Stronger shadow once the page is scrolled
+    // --- Navbar Scroll Shadow ---
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 10);
-    });
+    }, { passive: true });
 
-    // Highlight the nav link for the section in view
-    const links = document.querySelectorAll('.nav-links a[href^="#"]');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          links.forEach(l =>
-            l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
-        }
+    // --- Active Nav Link on Scroll ---
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('href') === '#' + entry.target.id;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
 
-    document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+    document.querySelectorAll('main section[id]').forEach((sec) => sectionObserver.observe(sec));
 
-    // --- Project data ---
+    // --- Escape Untrusted Strings ---
+    const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+
+    // --- Project Data (Optional `image` field supports compressed WebP/AVIF assets) ---
     const projects = [
       {
         title: 'Project One',
         description: 'This was the first website I coded! It has some fun moving features.',
         url: 'https://alyssakhan.neocities.org',
-        category: 'Coding'
+        category: 'Coding',
+        image: '',
+        imageAlt: ''
       },
       {
         title: 'Project Two',
         description: 'This is a mini game I coded as a prototype for a workshop that I am leading.',
         url: 'https://trinket.strivemath.org/html/b581208ff65b?outputOnly=true',
-        category: 'Coding'
+        category: 'Coding',
+        image: '',
+        imageAlt: ''
       },
       {
         title: 'Project Three',
-        description: 'TBD',
-        url: '#',
-        category: 'Design' // change this to match the real project
+        description: 'Interactive learning hub & UI refinement showcase.',
+        url: '#projects',
+        category: 'Design',
+        image: '',
+        imageAlt: ''
       }
     ];
 
@@ -174,52 +245,66 @@
     const filterBar = document.getElementById('filter-bar');
     const filterButtons = document.querySelectorAll('.filter-btn');
 
-    // --- Build one card and add it to the page ---
     function createCard(project, index) {
       const card = document.createElement('article');
       card.className = 'card project-card fade-in';
-      card.style.animationDelay = `${index * 80}ms`; // stagger the cards
+      if (!prefersReducedMotion) {
+        card.style.animationDelay = `${index * 80}ms`;
+      }
+
+      const safeUrl = esc(project.url);
+      const isExternal = /^https?:\/\//i.test(project.url);
+      const linkAttrs = isExternal
+        ? `href="${safeUrl}" target="_blank" rel="noopener noreferrer"`
+        : `href="${safeUrl}"`;
+
+      // Lazy-loaded image markup when `project.image` is provided
+      const mediaHtml = project.image
+        ? `<img src="${esc(project.image)}" alt="${esc(project.imageAlt || project.title)}" class="card-img" width="600" height="338" loading="lazy" decoding="async">`
+        : '';
 
       card.innerHTML = `
-        <h3>${project.title}</h3>
-        <p>${project.description}</p>
-        <a href="${project.url}" class="card-btn">View Project &rarr;</a>
+        ${mediaHtml}
+        <h3>${esc(project.title)}</h3>
+        <p>${esc(project.description)}</p>
+        <a ${linkAttrs} class="card-btn">View Project &rarr;</a>
       `;
       grid.appendChild(card);
     }
 
-    // --- Clear the grid, then re-draw only the matching projects ---
     function renderProjects(category) {
-      grid.innerHTML = ''; // removes all existing cards
+      grid.innerHTML = '';
 
       const visible = category === 'All'
         ? projects
-        : projects.filter(p => p.category === category);
+        : projects.filter((p) => p.category === category);
 
       if (visible.length === 0) {
-        grid.innerHTML = `<p class="empty-message">Nothing in ${category} yet, check back soon!</p>`;
+        grid.innerHTML = `<p class="empty-message">Nothing in ${esc(category)} yet, check back soon!</p>`;
         return;
       }
 
       visible.forEach((project, index) => createCard(project, index));
     }
 
-    // --- Handle filter clicks (one listener on the bar, not one per button) ---
-    filterBar.addEventListener('click', e => {
+    filterBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
 
-      filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+      filterButtons.forEach((b) => {
+        const selected = b === btn;
+        b.classList.toggle('active', selected);
+        b.setAttribute('aria-pressed', String(selected));
+      });
       renderProjects(btn.dataset.filter);
     });
 
-    // Show everything on first load
     renderProjects('All');
 
     // --- Live IoT Desk Dashboard ---
-    const USE_SIMULATION = true; // Set to false once your ThingSpeak channel is live
-    const THINGSPEAK_CHANNEL_ID = 'YOUR_CHANNEL_ID'; // e.g., '2481920'
-    const THINGSPEAK_READ_KEY = ''; // Leave blank if your channel is Public
+    const USE_SIMULATION = true;
+    const THINGSPEAK_CHANNEL_ID = 'YOUR_CHANNEL_ID';
+    const THINGSPEAK_READ_KEY = '';
 
     async function updateDeskTelemetry() {
       const statusBadge = document.getElementById('iot-status');
@@ -232,14 +317,12 @@
         let temp, humidity, deskLight, updatedAt;
 
         if (USE_SIMULATION) {
-          // Simulates slight sensor fluctuations from an ESP32
           temp = (21.5 + (Math.random() * 0.8 - 0.4)).toFixed(1);
           humidity = Math.round(44 + (Math.random() * 4 - 2));
           const hour = new Date().getHours();
           deskLight = (hour >= 9 && hour <= 22) ? '🟢 Coding' : '🌙 Away';
           updatedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         } else {
-          // Real REST Endpoint: ThingSpeak Last Feed API
           const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds/last.json`
             + (THINGSPEAK_READ_KEY ? `?api_key=${THINGSPEAK_READ_KEY}` : '');
 
@@ -247,7 +330,6 @@
           if (!res.ok) throw new Error(`IoT Cloud error: ${res.status}`);
           const data = await res.json();
 
-          // Map ThingSpeak fields (field1 = temp, field2 = humidity, field3 = status)
           temp = parseFloat(data.field1).toFixed(1);
           humidity = Math.round(parseFloat(data.field2));
           deskLight = data.field3 === '1' ? '🟢 At Desk' : '💤 Away';
@@ -260,23 +342,20 @@
         pingEl.textContent = updatedAt;
 
         statusBadge.classList.remove('offline');
-        statusBadge.innerHTML = `<span class="pulse-dot"></span> ${USE_SIMULATION ? 'Simulated Feed' : 'ESP32 Online'}`;
+        statusBadge.innerHTML = `<span class="pulse-dot" aria-hidden="true"></span> ${USE_SIMULATION ? 'Simulated Feed' : 'ESP32 Online'}`;
       } catch (err) {
         console.error(err);
         statusBadge.classList.add('offline');
-        statusBadge.innerHTML = `<span class="pulse-dot"></span> Node Offline`;
+        statusBadge.innerHTML = `<span class="pulse-dot" aria-hidden="true"></span> Node Offline`;
       }
     }
 
-    // Run immediately on page load, then poll every 15 seconds
     updateDeskTelemetry();
     setInterval(updateDeskTelemetry, 15000);
 
     // --- GitHub API ---
     const GH_USER = 'alyssakhan';
 
-    // fetch() only rejects on network failure. A 404 or 403 still
-    // "succeeds", so we have to check res.ok ourselves.
     async function getJSON(path) {
       const res = await fetch(`https://api.github.com${path}`, {
         headers: { Accept: 'application/vnd.github+json' }
@@ -285,16 +364,11 @@
       return res.json();
     }
 
-    // API data is untrusted, so escape it before putting it in innerHTML
-    const esc = str => String(str ?? '').replace(/[&<>"']/g, c =>
-      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
     async function loadGitHub() {
       const statsEl = document.getElementById('github-stats');
       const repoEl = document.getElementById('repo-list');
 
       try {
-        // Run both requests at the same time instead of one after another
         const [user, repos] = await Promise.all([
           getJSON(`/users/${GH_USER}`),
           getJSON(`/users/${GH_USER}/repos?sort=pushed&per_page=10`)
@@ -313,26 +387,35 @@
             <span class="stat-label">${esc(label)}</span>
           </div>`).join('');
 
-        const latest = repos.filter(r => !r.fork).slice(0, 4);
+        const latest = repos.filter((r) => !r.fork).slice(0, 4);
 
         repoEl.innerHTML = latest.length
-          ? latest.map((r, i) => `
-              <article class="card fade-in" style="animation-delay:${i * 80}ms">
-                <h3>${esc(r.name)}</h3>
-                <p>${esc(r.description || 'No description yet.')}</p>
-                <p class="repo-meta">
-                  ${r.language ? esc(r.language) + ' · ' : ''}★ ${r.stargazers_count}
-                  · Updated ${new Date(r.pushed_at).toLocaleDateString(undefined,
-                    { month: 'short', day: 'numeric', year: 'numeric' })}
-                </p>
-                <a href="${esc(r.html_url)}" class="card-btn">View Repo &rarr;</a>
-              </article>`).join('')
+          ? latest.map((r, i) => {
+              const delayStyle = prefersReducedMotion ? '' : ` style="animation-delay:${i * 80}ms"`;
+              const updatedText = new Date(r.pushed_at).toLocaleDateString(undefined, {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+              });
+              return `
+                <article class="card fade-in"${delayStyle}>
+                  <h3>${esc(r.name)}</h3>
+                  <p>${esc(r.description || 'No description yet.')}</p>
+                  <p class="repo-meta">
+                    ${r.language ? esc(r.language) + ' · ' : ''}★ ${esc(r.stargazers_count)}
+                    · Updated ${esc(updatedText)}
+                  </p>
+                  <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer" class="card-btn">View Repo &rarr;</a>
+                </article>`;
+            }).join('')
           : `<p class="empty-message">No public repos yet, check back soon!</p>`;
-
       } catch (err) {
         console.error(err);
-        statsEl.innerHTML =
-          `<p class="empty-message">Couldn't load GitHub data right now. Try again later.</p>`;
+        statsEl.innerHTML = `<p class="empty-message">Couldn't load GitHub data right now. Try again later.</p>`;
+        repoEl.innerHTML = `<p class="empty-message">Unable to load repositories right now.</p>`;
+      } finally {
+        statsEl.setAttribute('aria-busy', 'false');
+        repoEl.setAttribute('aria-busy', 'false');
       }
     }
 
